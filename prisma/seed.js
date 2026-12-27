@@ -8,7 +8,34 @@ function hashPassword(password) {
   return `${salt}:${hashedPassword}`;
 }
 
+// This script deletes every record before it writes sample data.
+// It runs only against a local database, and passwords come from the environment.
+function readSeedConfig() {
+  const url = process.env.DATABASE_URL || "";
+  let host = "";
+  try {
+    host = new URL(url).hostname;
+  } catch {
+    throw new Error("DATABASE_URL is missing or is not a valid address.");
+  }
+  if (!["localhost", "127.0.0.1", "[::1]"].includes(host)) {
+    throw new Error("Refusing to seed: this would erase a database that is not on this computer.");
+  }
+
+  const ownerEmail = process.env.SEED_OWNER_EMAIL;
+  const ownerPassword = process.env.SEED_OWNER_PASSWORD;
+  const clientPassword = process.env.SEED_CLIENT_PASSWORD;
+  if (!ownerEmail || !ownerPassword || !clientPassword) {
+    throw new Error("Set SEED_OWNER_EMAIL, SEED_OWNER_PASSWORD and SEED_CLIENT_PASSWORD first.");
+  }
+  if (ownerPassword.length < 12 || clientPassword.length < 12) {
+    throw new Error("Seed passwords must have at least 12 characters.");
+  }
+  return { ownerEmail, ownerPassword, clientPassword };
+}
+
 async function main() {
+  const { ownerEmail, ownerPassword, clientPassword } = readSeedConfig();
   console.log("Seeding database...");
 
   // 1. Clean existing records (using transactional deletes)
@@ -24,8 +51,8 @@ async function main() {
   // 2. Seed Users
   const clientUser = await prisma.user.create({
     data: {
-      email: "client@acme.com",
-      password: hashPassword("password"),
+      email: "client@example.com",
+      password: hashPassword(clientPassword),
       role: "client",
       name: "Acme Corp",
     },
@@ -33,25 +60,14 @@ async function main() {
 
   const ownerUser = await prisma.user.create({
     data: {
-      email: "surya@buildwithssp.com",
-      password: hashPassword("password"),
+      email: ownerEmail,
+      password: hashPassword(ownerPassword),
       role: "owner",
       name: "Surya Prakash S",
-      mobile: "6383513214",
     },
   });
 
-  const superAdminUser = await prisma.user.create({
-    data: {
-      email: "sspsurya2002@gmail.com",
-      password: hashPassword("Sasuke@2002#"),
-      role: "owner",
-      name: "Surya Prakash S",
-      mobile: "6383513214",
-    },
-  });
-
-  console.log("Seeded Users:", { clientUser, ownerUser, superAdminUser });
+  console.log("Seeded Users:", [clientUser.email, ownerUser.email]);
 
   // 3. Seed Initial Project
   const project = await prisma.project.create({

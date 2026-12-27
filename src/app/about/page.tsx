@@ -586,7 +586,7 @@ export default function About() {
           <div className="pain-points-list">
             {[
               { title: "Slow Loading Speed", desc: "Visitors leave before your site loads." },
-              { title: "Not Mobile Optimized", desc: "You're losing 60%+ of potential customers." },
+              { title: "Not Mobile Optimized", desc: "Visitors on phones struggle to read, tap or get in touch." },
               { title: "Manual & Repetitive Work", desc: "Wasting time on tasks that can be automated." },
               { title: "Low Conversions", desc: "Poor UX and performance kill your growth." }
             ].map((item, i) => (
@@ -618,7 +618,8 @@ export default function About() {
               <div className="dash-dot" style={{ background: "#ef4444" }}></div>
               <div className="dash-dot" style={{ background: "#eab308" }}></div>
               <div className="dash-dot" style={{ background: "#22c55e" }}></div>
-              <div style={{ marginLeft: "1rem", color: "white", fontWeight: 600, fontSize: "0.9rem" }}>Dashboard</div>
+              <div style={{ marginLeft: "1rem", color: "white", fontWeight: 600, fontSize: "0.9rem" }}>Example dashboard</div>
+              <span style={{ marginLeft: "auto", color: "var(--text-muted)", fontSize: "0.75rem" }}>Sample data</span>
             </div>
             <div className="dashboard-body">
               <div className="dash-stat">
@@ -895,8 +896,8 @@ export default function About() {
 
             <div className="cta-guarantees">
               <div className="guarantee-item"><CheckCircle size={18} color="var(--primary)" /> Clean Code</div>
-              <div className="guarantee-item"><Clock size={18} color="var(--primary)" /> On Time Delivery</div>
-              <div className="guarantee-item"><Target size={18} color="var(--primary)" /> 100% Client Satisfaction</div>
+              <div className="guarantee-item"><Clock size={18} color="var(--primary)" /> Agreed Timelines</div>
+              <div className="guarantee-item"><Target size={18} color="var(--primary)" /> Clear Milestones</div>
             </div>
           </div>
         </div>

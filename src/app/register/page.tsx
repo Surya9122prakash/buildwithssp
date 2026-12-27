@@ -156,6 +156,11 @@ export default function RegisterPage() {
           </button>
         </form>
 
+        <p style={{ textAlign: "center", marginTop: "1rem", fontSize: "0.8rem", color: "var(--text-secondary)" }}>
+          See how your details are used in the{" "}
+          <a href="/privacy" style={{ color: "var(--primary)" }}>privacy notice</a>.
+        </p>
+
         <div style={{ textAlign: "center", marginTop: "1.5rem", fontSize: "0.9rem", color: "var(--text-secondary)" }}>
           Already have an account?{" "}
           <a href="/" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: 600 }}>
