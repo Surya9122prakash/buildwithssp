@@ -7,13 +7,13 @@ export const dynamic = "force-dynamic";
 
 const MAX_BODY_CHARS = 20_000;
 
-/** The daily limit stays below the email service's free 100 a day. */
+/** The daily limit keeps a flood of messages from using up Gmail's own sending allowance. */
 async function isWithinLimits(headers: Headers): Promise<boolean> {
   try {
     if (!(await takeRateLimit("contact", visitorAddress(headers), 5, 3600))) return false;
     return await takeRateLimit("contact-site", "all", 90, 86_400);
   } catch (error) {
-    // An enquiry matters more than the limit, and the email service has its own.
+    // An enquiry matters more than the limit, and Gmail has its own.
     console.error("Contact form limit unavailable:", error instanceof Error ? error.message : "unknown");
     return true;
   }

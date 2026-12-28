@@ -46,12 +46,11 @@ computer, and needs these variables. Passwords must have at least 12 characters.
 
 ## Contact form
 
-Enquiries are emailed through [Resend](https://resend.com) and are not stored. Set these in Vercel:
+Enquiries are emailed through Gmail to the address in `src/lib/send-enquiry.ts` and are not stored. Set this in Vercel:
 
-- `RESEND_API_KEY` (required): a key with "Sending access" only. Never commit it.
-- `CONTACT_FROM_EMAIL` (optional): set it after verifying buildwithssp.com in Resend, such as
-  `BuildWithSSP <hello@buildwithssp.com>`. Until then Resend delivers only to the email address of its own account,
-  so that account must use the address in `src/lib/send-enquiry.ts`.
+- `GMAIL_APP_PASSWORD`: an app password for that Gmail account. Never use the normal password, and never commit it.
+
+Google cancels app passwords when the account's password changes. Create a new one then, update Vercel and deploy again.
 
 ## Accounts
 

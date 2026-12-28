@@ -32,7 +32,7 @@ export default function PrivacyPage() {
         <h2>Who else handles it</h2>
         <p>
           Hosting, database and file storage companies process this data to run the website, including Vercel and
-          Cloudflare. Contact form messages travel through Resend, an email service, to a Gmail inbox. These companies
+          Cloudflare. Contact form messages are sent to a Gmail inbox, which Google runs. These companies
           may store data outside your country. Fonts load from Google, which receives your network address when a page
           opens. Your data is not sold.
         </p>
