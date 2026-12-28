@@ -26,7 +26,7 @@ export type EnquiryResult =
 
 const EMAIL = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/;
 
-// Single-line fields must not smuggle extra lines into the stored brief.
+// Single-line fields must not add extra lines to the email or its subject.
 const oneLine = (value: unknown) =>
   typeof value === "string" ? value.replace(/[\u0000-\u001f\u007f]+/g, " ").trim() : "";
 
@@ -63,23 +63,5 @@ export function parseEnquiry(input: unknown): EnquiryResult {
   return {
     ok: true,
     enquiry: { name, email, company, serviceTitle: findService(data.service)?.title ?? "Not sure yet", budget, message },
-  };
-}
-
-/** Stored as a Brief without a client account, so it appears in the owner's existing Brief Inbox. */
-export function enquiryToBrief(enquiry: Enquiry) {
-  const details = [
-    `Reply to: ${enquiry.email}`,
-    enquiry.company && `Company: ${enquiry.company}`,
-    `Service: ${enquiry.serviceTitle}`,
-    `Budget: ${enquiry.budget}`,
-  ].filter(Boolean);
-  return {
-    clientName: enquiry.name,
-    projectName: `Website enquiry: ${enquiry.serviceTitle}`,
-    budget: 0,
-    description: `${details.join("\n")}\n\n${enquiry.message}`,
-    status: "pending",
-    clientId: null,
   };
 }

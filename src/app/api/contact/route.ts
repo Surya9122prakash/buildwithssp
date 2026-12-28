@@ -1,11 +1,23 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/db";
-import { enquiryToBrief, parseEnquiry } from "@/lib/enquiry";
+import { parseEnquiry } from "@/lib/enquiry";
 import { takeRateLimit, visitorAddress } from "@/lib/rate-limit";
+import { sendEnquiry } from "@/lib/send-enquiry";
 
 export const dynamic = "force-dynamic";
 
 const MAX_BODY_CHARS = 20_000;
+
+/** The daily limit keeps a flood of messages from using up Gmail's own sending allowance. */
+async function isWithinLimits(headers: Headers): Promise<boolean> {
+  try {
+    if (!(await takeRateLimit("contact", visitorAddress(headers), 5, 3600))) return false;
+    return await takeRateLimit("contact-site", "all", 90, 86_400);
+  } catch (error) {
+    // An enquiry matters more than the limit, and Gmail has its own.
+    console.error("Contact form limit unavailable:", error instanceof Error ? error.message : "unknown");
+    return true;
+  }
+}
 
 export async function POST(request: NextRequest) {
   let body: unknown;
@@ -19,21 +31,20 @@ export async function POST(request: NextRequest) {
 
   const result = parseEnquiry(body);
   if (!result.ok) {
-    // Automated submissions get a normal answer, and nothing is stored.
+    // Automated submissions get a normal answer, and nothing is sent.
     if ("spam" in result) return NextResponse.json({ ok: true }, { status: 201 });
     return NextResponse.json({ error: result.error }, { status: 400 });
   }
 
+  if (!(await isWithinLimits(request.headers))) {
+    return NextResponse.json(
+      { error: "Too many messages were sent from here. Please try again later or email directly." },
+      { status: 429 },
+    );
+  }
+
   try {
-    const withinVisitorLimit = await takeRateLimit("contact", visitorAddress(request.headers), 5, 3600);
-    const withinSiteLimit = withinVisitorLimit && (await takeRateLimit("contact-site", "all", 100, 86_400));
-    if (!withinSiteLimit) {
-      return NextResponse.json(
-        { error: "Too many messages were sent from here. Please try again later or email directly." },
-        { status: 429 },
-      );
-    }
-    await prisma.brief.create({ data: enquiryToBrief(result.enquiry) });
+    await sendEnquiry(result.enquiry);
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch (error) {
     console.error("Contact form error:", error instanceof Error ? error.message : "unknown");

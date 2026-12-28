@@ -44,7 +44,15 @@ computer, and needs these variables. Passwords must have at least 12 characters.
 - `SEED_OWNER_PASSWORD`
 - `SEED_CLIENT_PASSWORD`
 
-## Client accounts
+## Contact form
 
-Client sign-up and sign-in are off. Only the owner can sign in, at `/owner`, to read enquiries in the Brief Inbox.
-To turn client accounts back on, set `CLIENT_PORTAL_ENABLED=true` and deploy again.
+Enquiries are emailed through Gmail to the address in `src/lib/send-enquiry.ts` and are not stored. Set this in Vercel:
+
+- `GMAIL_APP_PASSWORD`: an app password for that Gmail account. Never use the normal password, and never commit it.
+
+Google cancels app passwords when the account's password changes. Create a new one then, update Vercel and deploy again.
+
+## Accounts
+
+All sign-in and sign-up is off, and the accounts and projects stay in the database. To turn them back on, set
+`CLIENT_PORTAL_ENABLED=true`, deploy again, and update the cookie section of the privacy notice.

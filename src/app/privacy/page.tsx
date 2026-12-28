@@ -20,20 +20,21 @@ export default function PrivacyPage() {
 
         <h2>What is collected and why</h2>
         <ul>
-          <li><strong>Contact form:</strong> your name, email, company, service, budget and message, used to answer your enquiry.</li>
+          <li><strong>Contact form:</strong> your name, email, company, service, budget and message, used to answer your enquiry. It is sent to us by email and is not saved in this website&apos;s database.</li>
           <li><strong>Client accounts, if you have one:</strong> your name, email, password and any profile details you add, used to run your client workspace. Passwords are stored only in scrambled form.</li>
           <li><strong>Client projects:</strong> briefs, messages, files, meetings and invoices, used to deliver the work.</li>
           <li><strong>Abuse protection:</strong> a scrambled version of your network address, kept for one hour after you use the contact form.</li>
         </ul>
 
         <h2>Cookies</h2>
-        <p>One cookie is set only when someone signs in. This website sets no advertising or analytics cookies.</p>
+        <p>This website sets no cookies.</p>
 
         <h2>Who else handles it</h2>
         <p>
           Hosting, database and file storage companies process this data to run the website, including Vercel and
-          Cloudflare. They may store it outside your country. Fonts load from Google, which receives your network
-          address when a page opens. Your data is not sold.
+          Cloudflare. Contact form messages are sent to a Gmail inbox, which Google runs. These companies
+          may store data outside your country. Fonts load from Google, which receives your network address when a page
+          opens. Your data is not sold.
         </p>
 
         <h2>How long it is kept</h2>
