@@ -1,3 +1,4 @@
+import { mayUseWorkspace } from "./client-portal";
 import { cookies } from "next/headers";
 import { prisma } from "./db";
 import { scryptSync, randomBytes, timingSafeEqual, createHmac } from "crypto";
@@ -164,7 +165,7 @@ export async function getSessionUser() {
       where: { id: sessionData.userId },
     });
 
-    return user;
+    return user && mayUseWorkspace(user) ? user : null;
   } catch (error) {
     console.error("Session verification error:", error);
     return null;
@@ -191,7 +192,7 @@ export async function getSessionWithPreferences() {
       where: { id: sessionData.userId },
     });
 
-    if (!user) return null;
+    if (!user || !mayUseWorkspace(user)) return null;
 
     return {
       user,

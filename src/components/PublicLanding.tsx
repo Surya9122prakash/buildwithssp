@@ -1,46 +1,28 @@
 import Link from "next/link";
+import { services } from "@/lib/services";
 import {
-  ArrowRight, ArrowUpRight, BadgeCheck, Blocks, Braces, Check,
-  Code2, Compass, Globe2, LockKeyhole,
+  ArrowRight, ArrowUpRight, BadgeCheck, Blocks, Bot, Braces, CalendarClock, Check,
+  Code2, Compass, Database, Globe2, Layers, LockKeyhole,
   MonitorSmartphone, MoveUpRight, Rocket, ShieldCheck, Sparkles,
   Workflow, Zap
 } from "lucide-react";
 import styles from "./PublicLanding.module.css";
 
 type PublicLandingProps = {
-  onSignIn: () => void;
+  /** Left out while the client portal is closed. Every sign-in link is then hidden. */
+  onSignIn?: () => void;
 };
 
-const services = [
-  {
-    number: "01",
-    icon: MonitorSmartphone,
-    title: "Business websites",
-    description: "Modern, mobile-first websites and landing pages built to make your business easier to discover and contact.",
-    deliverables: ["Responsive design", "Contact & enquiry forms", "Performance-focused builds"],
-  },
-  {
-    number: "02",
-    icon: Blocks,
-    title: "Web apps & client portals",
-    description: "Custom dashboards, internal tools, and secure client experiences that fit the way your team works.",
-    deliverables: ["Custom dashboards", "Authentication & roles", "Project management features"],
-  },
-  {
-    number: "03",
-    icon: Braces,
-    title: "API & AI integrations",
-    description: "Connect existing services, streamline workflows, and add practical AI-powered features where they make sense.",
-    deliverables: ["Third-party integrations", "Workflow automation", "AI-assisted experiences"],
-  },
-  {
-    number: "04",
-    icon: Zap,
-    title: "Improvements & support",
-    description: "Need an existing website polished, fixed, or extended? Get focused development support without a full rebuild.",
-    deliverables: ["UI improvements", "Bug fixes & new features", "Ongoing enhancements"],
-  },
-];
+const serviceIcons = {
+  websites: MonitorSmartphone,
+  "web-apps": Blocks,
+  saas: Layers,
+  booking: CalendarClock,
+  "ai-assistants": Bot,
+  automation: Braces,
+  "crm-erp": Database,
+  support: Zap,
+} as const;
 
 const steps = [
   { n: "01", title: "Tell us what you need", description: "Share your project goals and the problem you want to solve." },
@@ -63,10 +45,11 @@ export default function PublicLanding({ onSignIn }: PublicLandingProps) {
             <a href="#services">Services</a>
             <a href="#how-it-works">How it works</a>
             <Link href="/about">About</Link>
+            <Link href="/contact">Contact</Link>
           </nav>
           <div className={styles.navActions}>
-            <button className={styles.signIn} onClick={onSignIn} type="button">Client login</button>
-            <Link className={styles.navCta} href="/register">Start a project <ArrowUpRight size={16} /></Link>
+            {onSignIn && <button className={styles.signIn} onClick={onSignIn} type="button">Client login</button>}
+            <Link className={styles.navCta} href="/contact">Start a project <ArrowUpRight size={16} /></Link>
           </div>
         </div>
       </header>
@@ -78,7 +61,7 @@ export default function PublicLanding({ onSignIn }: PublicLandingProps) {
             <h1 id="hero-heading">Your ideas deserve<br /><span>better digital</span><br />experiences<span className={styles.period}>.</span></h1>
             <p className={styles.heroLead}>We design and develop websites, custom web applications, and smart integrations for ambitious businesses—wherever they are.</p>
             <div className={styles.heroActions}>
-              <Link className={styles.primaryCta} href="/register">Start your project <ArrowUpRight size={19} /></Link>
+              <Link className={styles.primaryCta} href="/contact">Start your project <ArrowUpRight size={19} /></Link>
               <a className={styles.secondaryCta} href="#services">Explore services <ArrowRight size={18} /></a>
             </div>
             <div className={styles.heroFoot}>
@@ -120,15 +103,16 @@ export default function PublicLanding({ onSignIn }: PublicLandingProps) {
             <p>Whether you're starting from scratch or improving an existing product, we focus on thoughtful, maintainable solutions.</p>
           </div>
           <div className={styles.serviceGrid}>
-            {services.map((service) => {
-              const Icon = service.icon;
+            {services.map((service, index) => {
+              const Icon = serviceIcons[service.id];
+              const number = String(index + 1).padStart(2, "0");
               return (
-                <article className={styles.serviceCard} key={service.number}>
-                  <div className={styles.serviceTop}><span className={styles.serviceNumber}>{service.number} / SERVICE</span><span className={styles.serviceIcon}><Icon size={26} strokeWidth={1.65}/></span></div>
+                <article className={styles.serviceCard} key={service.id}>
+                  <div className={styles.serviceTop}><span className={styles.serviceNumber}>{number} / SERVICE</span><span className={styles.serviceIcon}><Icon size={26} strokeWidth={1.65}/></span></div>
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
                   <ul>{service.deliverables.map(item => <li key={item}><Check size={14}/>{item}</li>)}</ul>
-                  <Link href="/register" className={styles.serviceLink}>Discuss this service <ArrowUpRight size={17}/></Link>
+                  <Link href={`/contact?service=${service.id}`} className={styles.serviceLink}>Discuss this service <ArrowUpRight size={17}/></Link>
                 </article>
               );
             })}
@@ -157,15 +141,15 @@ export default function PublicLanding({ onSignIn }: PublicLandingProps) {
             <div className={styles.ctaKicker}><Rocket size={16}/> YOUR NEXT PROJECT STARTS HERE</div>
             <h2 id="cta-heading">Have something<br /><em>great in mind?</em></h2>
             <p>Tell us what you're building. Let's turn the brief into a clear plan and a product your users will enjoy.</p>
-            <div className={styles.ctaButtons}><Link className={styles.ctaWhite} href="/register">Create a client account <ArrowUpRight size={19}/></Link><button type="button" onClick={onSignIn}>Already a client? Sign in <ArrowRight size={17}/></button></div>
-            <small>Creating an account lets you submit a project brief and access your client workspace.</small>
+            <div className={styles.ctaButtons}><Link className={styles.ctaWhite} href="/contact">Send a project enquiry <ArrowUpRight size={19}/></Link>{onSignIn && <button type="button" onClick={onSignIn}>Already a client? Sign in <ArrowRight size={17}/></button>}</div>
+            <small>No account needed to ask a question.{onSignIn && <> Working with us already? <Link className={styles.ctaInlineLink} href="/register">Create a client account</Link>.</>}</small>
           </div>
         </section>
       </main>
 
       <footer className={styles.footer}>
         <div className={styles.footerTop}><a href="#top" className={styles.footerBrand}>buildwith<span>ssp</span>.</a><p>Thoughtful web development.<br/>Built for businesses everywhere.</p></div>
-        <div className={styles.footerBottom}><span>© {new Date().getFullYear()} BuildWithSSP. All rights reserved.</span><div><a href="#services">Services</a><a href="#how-it-works">Process</a><Link href="/about">About</Link><button type="button" onClick={onSignIn}>Client login</button></div></div>
+        <div className={styles.footerBottom}><span>© {new Date().getFullYear()} BuildWithSSP. All rights reserved.</span><div><a href="#services">Services</a><a href="#how-it-works">Process</a><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link>{onSignIn && <button type="button" onClick={onSignIn}>Client login</button>}</div></div>
       </footer>
     </div>
   );

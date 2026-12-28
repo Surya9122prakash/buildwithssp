@@ -34,3 +34,17 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Sample data for local development
+
+`node prisma/seed.js` erases every record and writes sample data. It runs only against a database on your own
+computer, and needs these variables. Passwords must have at least 12 characters. Never commit them.
+
+- `SEED_OWNER_EMAIL`
+- `SEED_OWNER_PASSWORD`
+- `SEED_CLIENT_PASSWORD`
+
+## Client accounts
+
+Client sign-up and sign-in are off. Only the owner can sign in, at `/owner`, to read enquiries in the Brief Inbox.
+To turn client accounts back on, set `CLIENT_PORTAL_ENABLED=true` and deploy again.

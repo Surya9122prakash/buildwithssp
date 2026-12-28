@@ -126,6 +126,7 @@
 .ctaContent h2 em { color:#f4a58f; }
 .ctaContent p { max-width:510px; font-size:14px; line-height:1.8; color:#c0c4ce; }
 .ctaContent small { display:block; margin-top:22px; color:#aaaebb; font-size:11px; }
+.page .ctaInlineLink { color:#fff; text-decoration:underline; text-underline-offset:3px; }
 .ctaWhite { padding:16px 23px; border-radius:7px; background:#fff; color:#252a35 !important; font-size:13px; font-weight:800; display:flex; align-items:center; gap:16px; }
 .ctaButtons button { background:transparent; color:#fff; border:1px solid #5a5d68; padding:16px 23px; border-radius:7px; display:flex; align-items:center; gap:12px; font-weight:700; font-size:13px; }
 .ctaButtons button:hover { background:#333948; }

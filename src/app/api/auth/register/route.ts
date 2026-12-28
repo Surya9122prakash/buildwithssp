@@ -1,9 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { cookies } from "next/headers";
+import { isClientPortalOpen } from "@/lib/client-portal";
 import { hashPassword, createRedisSession } from "@/lib/auth";
 
 export async function POST(request: NextRequest) {
+  if (!isClientPortalOpen()) {
+    return NextResponse.json({ error: "Client accounts are closed." }, { status: 404 });
+  }
+
   try {
     const { email, password, name, role } = await request.json();
 
