@@ -449,7 +449,7 @@ export default function About() {
           </a>
 
           <nav className="nav-desktop">
-            <a href="/">Dashboard</a>
+            <a href="/">Home</a>
             <a href="#" onClick={(e) => handleSmoothScroll(e, null, "about")} style={{ color: activeSection === "about" ? "var(--primary)" : undefined }}>About</a>
             <a href="#" onClick={(e) => handleSmoothScroll(e, servicesRef, "services")} style={{ color: activeSection === "services" ? "var(--primary)" : undefined }}>Services</a>
             <a href="#" onClick={(e) => handleSmoothScroll(e, skillsRef, "skills")} style={{ color: activeSection === "skills" ? "var(--primary)" : undefined }}>Skills</a>
@@ -470,7 +470,7 @@ export default function About() {
         </div>
 
         <nav className={`nav-mobile ${isMenuOpen ? "open" : ""}`}>
-          <a href="/">Dashboard</a>
+          <a href="/">Home</a>
           <a href="#" onClick={(e) => handleSmoothScroll(e, null, "about")} style={{ color: activeSection === "about" ? "var(--primary)" : undefined }}>About</a>
           <a href="#" onClick={(e) => handleSmoothScroll(e, servicesRef, "services")} style={{ color: activeSection === "services" ? "var(--primary)" : undefined }}>Services</a>
           <a href="#" onClick={(e) => handleSmoothScroll(e, skillsRef, "skills")} style={{ color: activeSection === "skills" ? "var(--primary)" : undefined }}>Skills</a>

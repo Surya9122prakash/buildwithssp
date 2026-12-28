@@ -21,13 +21,13 @@ export default function PrivacyPage() {
         <h2>What is collected and why</h2>
         <ul>
           <li><strong>Contact form:</strong> your name, email, company, service, budget and message, used to answer your enquiry.</li>
-          <li><strong>Client accounts:</strong> your name, email, password and any profile details you add, used to run your client workspace. Passwords are stored only in scrambled form.</li>
+          <li><strong>Client accounts, if you have one:</strong> your name, email, password and any profile details you add, used to run your client workspace. Passwords are stored only in scrambled form.</li>
           <li><strong>Client projects:</strong> briefs, messages, files, meetings and invoices, used to deliver the work.</li>
           <li><strong>Abuse protection:</strong> a scrambled version of your network address, kept for one hour after you use the contact form.</li>
         </ul>
 
         <h2>Cookies</h2>
-        <p>One cookie keeps clients signed in. This website sets no advertising or analytics cookies.</p>
+        <p>One cookie is set only when someone signs in. This website sets no advertising or analytics cookies.</p>
 
         <h2>Who else handles it</h2>
         <p>

@@ -9,7 +9,8 @@ import {
 import styles from "./PublicLanding.module.css";
 
 type PublicLandingProps = {
-  onSignIn: () => void;
+  /** Left out while the client portal is closed. Every sign-in link is then hidden. */
+  onSignIn?: () => void;
 };
 
 const serviceIcons = {
@@ -47,7 +48,7 @@ export default function PublicLanding({ onSignIn }: PublicLandingProps) {
             <Link href="/contact">Contact</Link>
           </nav>
           <div className={styles.navActions}>
-            <button className={styles.signIn} onClick={onSignIn} type="button">Client login</button>
+            {onSignIn && <button className={styles.signIn} onClick={onSignIn} type="button">Client login</button>}
             <Link className={styles.navCta} href="/contact">Start a project <ArrowUpRight size={16} /></Link>
           </div>
         </div>
@@ -140,15 +141,15 @@ export default function PublicLanding({ onSignIn }: PublicLandingProps) {
             <div className={styles.ctaKicker}><Rocket size={16}/> YOUR NEXT PROJECT STARTS HERE</div>
             <h2 id="cta-heading">Have something<br /><em>great in mind?</em></h2>
             <p>Tell us what you're building. Let's turn the brief into a clear plan and a product your users will enjoy.</p>
-            <div className={styles.ctaButtons}><Link className={styles.ctaWhite} href="/contact">Send a project enquiry <ArrowUpRight size={19}/></Link><button type="button" onClick={onSignIn}>Already a client? Sign in <ArrowRight size={17}/></button></div>
-            <small>No account needed to ask a question. Working with us already? <Link className={styles.ctaInlineLink} href="/register">Create a client account</Link>.</small>
+            <div className={styles.ctaButtons}><Link className={styles.ctaWhite} href="/contact">Send a project enquiry <ArrowUpRight size={19}/></Link>{onSignIn && <button type="button" onClick={onSignIn}>Already a client? Sign in <ArrowRight size={17}/></button>}</div>
+            <small>No account needed to ask a question.{onSignIn && <> Working with us already? <Link className={styles.ctaInlineLink} href="/register">Create a client account</Link>.</>}</small>
           </div>
         </section>
       </main>
 
       <footer className={styles.footer}>
         <div className={styles.footerTop}><a href="#top" className={styles.footerBrand}>buildwith<span>ssp</span>.</a><p>Thoughtful web development.<br/>Built for businesses everywhere.</p></div>
-        <div className={styles.footerBottom}><span>© {new Date().getFullYear()} BuildWithSSP. All rights reserved.</span><div><a href="#services">Services</a><a href="#how-it-works">Process</a><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link><button type="button" onClick={onSignIn}>Client login</button></div></div>
+        <div className={styles.footerBottom}><span>© {new Date().getFullYear()} BuildWithSSP. All rights reserved.</span><div><a href="#services">Services</a><a href="#how-it-works">Process</a><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link>{onSignIn && <button type="button" onClick={onSignIn}>Client login</button>}</div></div>
       </footer>
     </div>
   );

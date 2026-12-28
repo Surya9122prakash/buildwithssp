@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { cookies } from "next/headers";
+import { mayUseWorkspace } from "@/lib/client-portal";
 import { verifyPassword, createRedisSession, getSessionSettings } from "@/lib/auth";
 
 export async function POST(request: NextRequest) {
@@ -10,7 +11,7 @@ export async function POST(request: NextRequest) {
       where: { email },
     });
 
-    if (!user || !verifyPassword(password, user.password)) {
+    if (!user || !verifyPassword(password, user.password) || !mayUseWorkspace(user)) {
       return NextResponse.json(
         { error: "Invalid email or password" },
         { status: 401 }

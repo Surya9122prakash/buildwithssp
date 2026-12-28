@@ -43,3 +43,8 @@ computer, and needs these variables. Passwords must have at least 12 characters.
 - `SEED_OWNER_EMAIL`
 - `SEED_OWNER_PASSWORD`
 - `SEED_CLIENT_PASSWORD`
+
+## Client accounts
+
+Client sign-up and sign-in are off. Only the owner can sign in, at `/owner`, to read enquiries in the Brief Inbox.
+To turn client accounts back on, set `CLIENT_PORTAL_ENABLED=true` and deploy again.
