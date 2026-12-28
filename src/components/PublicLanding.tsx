@@ -27,7 +27,7 @@ const serviceIcons = {
 const steps = [
   { n: "01", title: "Tell us what you need", description: "Share your project goals and the problem you want to solve." },
   { n: "02", title: "Agree on a clear scope", description: "Discuss deliverables, timeline, and pricing before work starts." },
-  { n: "03", title: "Build and collaborate", description: "Follow progress, review deliverables, and give feedback through your workspace." },
+  { n: "03", title: "Build and collaborate", description: "Follow progress, review each deliverable, and give feedback as the work takes shape." },
   { n: "04", title: "Launch with confidence", description: "Review the finished work and agree on handover or future support." },
 ];
 
@@ -125,8 +125,8 @@ export default function PublicLanding({ onSignIn }: PublicLandingProps) {
           <div className={styles.whyGrid}>
             <div><span className={styles.whyIcon}><Globe2 size={24}/></span><h3>Work from anywhere</h3><p>Collaborate remotely across time zones with clear updates and shared project information.</p></div>
             <div><span className={styles.whyIcon}><Compass size={24}/></span><h3>Clarity from day one</h3><p>Align on requirements, deliverables, and next steps before moving into development.</p></div>
-            <div><span className={styles.whyIcon}><Workflow size={24}/></span><h3>Visible progress</h3><p>Track milestones, review deliverables, and keep project conversations in one workspace.</p></div>
-            <div><span className={styles.whyIcon}><ShieldCheck size={24}/></span><h3>Client-first workflow</h3><p>Signed-in clients access their assigned project areas, with public and private views kept separate.</p></div>
+            <div><span className={styles.whyIcon}><Workflow size={24}/></span><h3>Visible progress</h3><p>See finished work at each milestone, review it, and say what should change.</p></div>
+            <div><span className={styles.whyIcon}><ShieldCheck size={24}/></span><h3>Direct contact</h3><p>You talk to the developer who builds your project, from the first message to handover.</p></div>
           </div>
         </section>
 
