@@ -1,17 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { cookies } from "next/headers";
-import { mayUseWorkspace } from "@/lib/client-portal";
+import { isClientPortalOpen } from "@/lib/client-portal";
 import { verifyPassword, createRedisSession, getSessionSettings } from "@/lib/auth";
 
 export async function POST(request: NextRequest) {
+  if (!isClientPortalOpen()) return NextResponse.json({ error: "Sign-in is closed." }, { status: 404 });
+
   try {
     const { email, password } = await request.json();
     const user = await prisma.user.findUnique({
       where: { email },
     });
 
-    if (!user || !verifyPassword(password, user.password) || !mayUseWorkspace(user)) {
+    if (!user || !verifyPassword(password, user.password)) {
       return NextResponse.json(
         { error: "Invalid email or password" },
         { status: 401 }

@@ -44,7 +44,16 @@ computer, and needs these variables. Passwords must have at least 12 characters.
 - `SEED_OWNER_PASSWORD`
 - `SEED_CLIENT_PASSWORD`
 
-## Client accounts
+## Contact form
 
-Client sign-up and sign-in are off. Only the owner can sign in, at `/owner`, to read enquiries in the Brief Inbox.
-To turn client accounts back on, set `CLIENT_PORTAL_ENABLED=true` and deploy again.
+Enquiries are emailed through [Resend](https://resend.com) and are not stored. Set these in Vercel:
+
+- `RESEND_API_KEY` (required): a key with "Sending access" only. Never commit it.
+- `CONTACT_FROM_EMAIL` (optional): set it after verifying buildwithssp.com in Resend, such as
+  `BuildWithSSP <hello@buildwithssp.com>`. Until then Resend delivers only to the email address of its own account,
+  so that account must use the address in `src/lib/send-enquiry.ts`.
+
+## Accounts
+
+All sign-in and sign-up is off, and the accounts and projects stay in the database. To turn them back on, set
+`CLIENT_PORTAL_ENABLED=true`, deploy again, and update the cookie section of the privacy notice.

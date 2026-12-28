@@ -1,4 +1,4 @@
-import { mayUseWorkspace } from "./client-portal";
+import { isClientPortalOpen } from "./client-portal";
 import { cookies } from "next/headers";
 import { prisma } from "./db";
 import { scryptSync, randomBytes, timingSafeEqual, createHmac } from "crypto";
@@ -146,6 +146,8 @@ export async function deleteRedisSession(sessionId: string): Promise<void> {
 }
 
 export async function getSessionUser() {
+  if (!isClientPortalOpen()) return null;
+
   try {
     const cookieStore = await cookies();
     const sessionCookie = cookieStore.get("session");
@@ -165,7 +167,7 @@ export async function getSessionUser() {
       where: { id: sessionData.userId },
     });
 
-    return user && mayUseWorkspace(user) ? user : null;
+    return user;
   } catch (error) {
     console.error("Session verification error:", error);
     return null;
@@ -173,6 +175,8 @@ export async function getSessionUser() {
 }
 
 export async function getSessionWithPreferences() {
+  if (!isClientPortalOpen()) return null;
+
   try {
     const cookieStore = await cookies();
     const sessionCookie = cookieStore.get("session");
@@ -192,7 +196,7 @@ export async function getSessionWithPreferences() {
       where: { id: sessionData.userId },
     });
 
-    if (!user || !mayUseWorkspace(user)) return null;
+    if (!user) return null;
 
     return {
       user,

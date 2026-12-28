@@ -109,11 +109,9 @@ interface ClientProfile {
 type DashboardProps = {
   /** True when the request carried a session cookie. Set by the server component in app/page.tsx. */
   hasSession: boolean;
-  /** Shows the sign-in form directly, without sign-up. Used by app/owner/page.tsx. */
-  ownerOnly?: boolean;
 };
 
-export default function Dashboard({ hasSession, ownerOnly = false }: DashboardProps) {
+export default function Dashboard({ hasSession }: DashboardProps) {
   const dispatch = useAppDispatch();
   const { user, loading: authLoading } = useAppSelector((state) => state.auth);
   const userRole = user?.role || null;
@@ -1180,7 +1178,7 @@ export default function Dashboard({ hasSession, ownerOnly = false }: DashboardPr
 
   // Visitors see services by default; the existing sign-in form is opened on demand.
   if (!userRole) {
-    if (!showGuestLogin && !ownerOnly) {
+    if (!showGuestLogin) {
       return <PublicLanding onSignIn={() => setShowGuestLogin(true)} />;
     }
     return (
@@ -1249,19 +1247,17 @@ export default function Dashboard({ hasSession, ownerOnly = false }: DashboardPr
 
           <button
             type="button"
-            onClick={() => (ownerOnly ? window.location.assign("/") : setShowGuestLogin(false))}
+            onClick={() => setShowGuestLogin(false)}
             style={{ display: "block", background: "transparent", color: "var(--text-secondary)", border: 0, margin: "1.25rem auto 0", cursor: "pointer", fontWeight: 600 }}
           >
             ← Back to services
           </button>
-          {!ownerOnly && (
-            <div style={{ textAlign: "center", marginTop: "1.5rem", fontSize: "0.9rem", color: "var(--text-secondary)" }}>
-              Don't have an account?{" "}
-              <a href="/register" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: 600 }}>
-                Sign Up
-              </a>
-            </div>
-          )}
+          <div style={{ textAlign: "center", marginTop: "1.5rem", fontSize: "0.9rem", color: "var(--text-secondary)" }}>
+            Don't have an account?{" "}
+            <a href="/register" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: 600 }}>
+              Sign Up
+            </a>
+          </div>
         </div>
       </div>
     );
